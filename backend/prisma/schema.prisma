@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Dueno {
+  id              Int              @id @default(autoincrement())
+  dni             String           @unique
+  nombres         String           
+  apellidos       String           
+  telefono        String?          
+  passwordHash    String           @map("password_hash")
+  Abastecimientos Abastecimiento[]
+
+  @@map("duenos")
+}
+
+model Cliente {
+  id        Int      @id @default(autoincrement())
+  dni       String   @unique
+  nombres   String   
+  apellidos String   
+  telefono  String?  
+  Pedidos   Pedido[]
+
+  @@map("clientes")
+}
+
+model Proveedor {
+  id              Int              @id @default(autoincrement())
+  ruc             String           @unique
+  razonSocial     String           @map("razon_social")
+  direccion       String?          
+  telefono        String?          
+  Abastecimientos Abastecimiento[]
+
+  @@map("proveedores")
+}
+
+model Seccion {
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique
+  descripcion String?
+  Areas       Area[]
+
+  @@map("secciones")
+}
+
+model Area {
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique
+  descripcion String?
+  seccionId   Int     @map("seccion_id")
+  Seccion     Seccion @relation(fields: [seccionId], references: [id])
+  Libros      Libro[]
+
+  @@map("areas")
+}
+
+model Editorial {
+  id        Int     @id @default(autoincrement())
+  nombre    String  @unique
+  direccion String?
+  Libros    Libro[]
+
+  @@map("editoriales")
+}
+
+model Autor {
+  id        Int          @id @default(autoincrement())
+  nombres   String       
+  apellidos String       
+  Libros    LibroAutor[]
+
+  @@map("autores")
+}
+
+model Libro {
+  id                    Int                     @id @default(autoincrement())
+  titulo                String                  
+  descripcion           String?                 
+  edicion               String?                 
+  anio                  Int?
+  isbn                  String?                 @unique
+  precio                Float                 
+  stock                 Int                     @default(0)
+  imagen                String?                 
+  areaId                Int                     @map("area_id")
+  editorialId           Int                     @map("editorial_id")
+  Area                  Area                    @relation(fields: [areaId], references: [id])
+  Editorial             Editorial               @relation(fields: [editorialId], references: [id])
+  Autores               LibroAutor[]
+  DetallesPedido        DetallePedido[]
+  DetallesAbastecimiento DetalleAbastecimiento[]
+
+  @@map("libros")
+}
+
+model LibroAutor {
+  libroId Int   @map("libro_id")
+  autorId Int   @map("autor_id")
+  Libro   Libro @relation(fields: [libroId], references: [id])
+  Autor   Autor @relation(fields: [autorId], references: [id])
+
+  @@id([libroId, autorId])
+  @@map("libros_autores")
+}
+
+model Pedido {
+  id             Int             @id @default(autoincrement())
+  fecha          DateTime        @default(now())
+  estado         String          @default("Pendiente")
+  clienteId      Int             @map("cliente_id")
+  Cliente        Cliente         @relation(fields: [clienteId], references: [id])
+  DetallesPedido DetallePedido[]
+
+  @@map("pedidos")
+}
+
+model DetallePedido {
+  pedidoId       Int     @map("pedido_id")
+  libroId        Int     @map("libro_id")
+  cantidad       Int
+  precioUnitario Float   @map("precio_unitario")
+  subtotal       Float   
+  Pedido         Pedido  @relation(fields: [pedidoId], references: [id])
+  Libro          Libro   @relation(fields: [libroId], references: [id])
+
+  @@id([pedidoId, libroId])
+  @@map("detalles_pedido")
+}
+
+model Abastecimiento {
+  id                     Int                     @id @default(autoincrement())
+  fechaRecepcion         DateTime                @default(now()) @map("fecha_recepcion")
+  proveedorId            Int                     @map("proveedor_id")
+  duenoId                Int                     @map("dueno_id")
+  Proveedor              Proveedor               @relation(fields: [proveedorId], references: [id])
+  Dueno                  Dueno                   @relation(fields: [duenoId], references: [id])
+  DetallesAbastecimiento DetalleAbastecimiento[]
+
+  @@map("abastecimientos")
+}
+
+model DetalleAbastecimiento {
+  abastecimientoId Int            @map("abastecimiento_id")
+  libroId          Int            @map("libro_id")
+  cantidadRecibida Int            @map("cantidad_recibida")
+  Abastecimiento   Abastecimiento @relation(fields: [abastecimientoId], references: [id])
+  Libro            Libro          @relation(fields: [libroId], references: [id])
+
+  @@id([abastecimientoId, libroId])
+  @@map("detalles_abastecimiento")
+}

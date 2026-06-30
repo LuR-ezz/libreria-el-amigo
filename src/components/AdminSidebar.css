@@ -1,0 +1,146 @@
+/* ===== ADMIN SIDEBAR ===== */
+.admin-sidebar {
+  width: 260px;
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(180deg, #2C1810, #1A1A2E);
+  border-right: 1px solid rgba(212, 165, 116, 0.12);
+  padding: 1.5rem 0;
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-sidebar__header {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+  margin-bottom: 1rem;
+}
+
+.admin-sidebar__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(212, 165, 116, 0.5);
+  margin: 0;
+}
+
+.admin-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0.75rem;
+}
+
+.admin-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(255, 248, 240, 0.6);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.admin-sidebar__link:hover {
+  color: #FFF8F0;
+  background: rgba(212, 165, 116, 0.1);
+}
+
+.admin-sidebar__link.active {
+  color: #D4A574;
+  background: rgba(212, 165, 116, 0.15);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #C4953A;
+}
+
+.admin-sidebar__icon {
+  font-size: 1.2rem;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-sidebar__icon-svg {
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+}
+
+.admin-sidebar__label {
+  white-space: nowrap;
+}
+
+/* Mobile toggle */
+.admin-sidebar__toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 999;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4A574, #C4953A);
+  border: none;
+  color: #2C1810;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(196, 149, 58, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar__toggle:hover {
+  transform: scale(1.08);
+}
+
+.admin-sidebar__overlay {
+  display: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    z-index: 998;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3);
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+
+  .admin-sidebar--open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-sidebar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 70px;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 997;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .admin-sidebar__overlay--visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

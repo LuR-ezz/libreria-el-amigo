@@ -1,0 +1,136 @@
+/* ===== ADMIN PEDIDOS ===== */
+.admin-pedidos {
+  flex: 1;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  background: #FAF5EE;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+}
+
+.admin-pedidos__header {
+  margin-bottom: 1.5rem;
+}
+
+.admin-pedidos__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2C1810;
+  margin: 0 0 0.5rem 0;
+}
+
+.admin-pedidos__table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 165, 116, 0.12);
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.04);
+  background: #FFF8F0;
+  margin-top: 1rem;
+}
+
+.admin-pedidos__table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.admin-pedidos__table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8B7355;
+  background: rgba(212, 165, 116, 0.06);
+  border-bottom: 1px solid rgba(212, 165, 116, 0.12);
+  white-space: nowrap;
+}
+
+.admin-pedidos__table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: #2C1810;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.06);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.admin-pedidos__table tr:hover td {
+  background: rgba(212, 165, 116, 0.03);
+}
+
+.admin-pedidos__badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.admin-pedidos__badge--pendiente {
+  background: rgba(255, 167, 38, 0.15);
+  color: #F57C00;
+}
+
+.admin-pedidos__badge--completado {
+  background: rgba(76, 175, 80, 0.15);
+  color: #388E3C;
+}
+
+.admin-pedidos__badge--cancelado,
+.admin-pedidos__badge--entregado {
+  background: rgba(33, 150, 243, 0.15);
+  color: #1976D2;
+}
+
+.admin-pedidos__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-pedidos__btn-completar {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4CAF50;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.admin-pedidos__btn-completar:hover {
+  background: rgba(76, 175, 80, 0.2);
+}
+
+.admin-pedidos__btn-cancelar {
+  background: rgba(239, 83, 80, 0.1);
+  color: #EF5350;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.admin-pedidos__btn-cancelar:hover {
+  background: rgba(239, 83, 80, 0.2);
+}
+
+.no-orders {
+  text-align: center;
+  color: #8B7355;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .admin-pedidos {
+    padding: 1.25rem;
+  }
+}

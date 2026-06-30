@@ -1,0 +1,343 @@
+/* ===== ADMIN VENTAS ===== */
+.admin-ventas {
+  flex: 1;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  background: #FAF5EE;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+}
+
+.admin-ventas__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2C1810;
+  margin: 0 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-ventas__title-icon {
+  color: #D4A574;
+}
+
+.admin-ventas__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Panels */
+.admin-ventas__panel {
+  background: #FFF8F0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 165, 116, 0.12);
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.04);
+}
+
+.admin-ventas__panel h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2C1810;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.admin-ventas__panel-icon {
+  color: #D4A574;
+  font-size: 1.15rem;
+}
+
+/* Search section */
+.admin-ventas__search-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  color: #2C1810;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+.admin-ventas__search-input:focus {
+  border-color: rgba(212, 165, 116, 0.5);
+}
+
+.admin-ventas__results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.admin-ventas__result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 165, 116, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.2s ease;
+}
+
+.admin-ventas__result-item:hover {
+  background: rgba(212, 165, 116, 0.06);
+}
+
+.admin-ventas__result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-ventas__result-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2C1810;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-ventas__result-meta {
+  font-size: 0.78rem;
+  color: #8B7355;
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.admin-ventas__result-meta span {
+  white-space: nowrap;
+}
+
+.admin-ventas__btn-add-item {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #D4A574, #C4953A);
+  color: #FFF8F0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+}
+
+.admin-ventas__btn-add-item:hover {
+  box-shadow: 0 4px 12px rgba(196, 149, 58, 0.3);
+}
+
+.admin-ventas__btn-add-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Order items */
+.admin-ventas__order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-ventas__order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 165, 116, 0.1);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.admin-ventas__order-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-ventas__order-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2C1810;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-ventas__order-item-price {
+  font-size: 0.78rem;
+  color: #8B7355;
+}
+
+/* Quantity controls */
+.admin-ventas__qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.admin-ventas__qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(212, 165, 116, 0.25);
+  border-radius: 6px;
+  background: #FFF8F0;
+  color: #2C1810;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.admin-ventas__qty-btn:hover {
+  background: rgba(212, 165, 116, 0.15);
+}
+
+.admin-ventas__qty-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2C1810;
+  min-width: 24px;
+  text-align: center;
+}
+
+.admin-ventas__order-item-total {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #C4953A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.admin-ventas__order-item-remove {
+  background: none;
+  border: none;
+  color: #EF5350;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 2px;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.admin-ventas__order-item-remove:hover {
+  opacity: 0.7;
+}
+
+/* Order total */
+.admin-ventas__order-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.08), rgba(196, 149, 58, 0.08));
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  margin-bottom: 1.25rem;
+}
+
+.admin-ventas__order-total-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2C1810;
+}
+
+.admin-ventas__order-total-amount {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #C4953A;
+}
+
+/* WhatsApp button */
+.admin-ventas__btn-whatsapp {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+}
+
+.admin-ventas__btn-icon {
+  font-size: 1.25rem;
+}
+
+.admin-ventas__btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+}
+
+.admin-ventas__btn-whatsapp:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Empty states */
+.admin-ventas__empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #8B7355;
+  font-size: 0.9rem;
+}
+
+.admin-ventas__empty-icon {
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  opacity: 0.4;
+  color: currentColor;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .admin-ventas__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-ventas {
+    padding: 1.25rem;
+  }
+
+  .admin-ventas__title {
+    font-size: 1.3rem;
+  }
+
+  .admin-ventas__order-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

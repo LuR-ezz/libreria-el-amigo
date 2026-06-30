@@ -1,0 +1,427 @@
+/* ===== BOOK CARD ===== */
+.book-card {
+  background: #FFF8F0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(44, 24, 16, 0.08);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  font-family: 'Inter', sans-serif;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(44, 24, 16, 0.15);
+  border-color: rgba(212, 165, 116, 0.3);
+}
+
+/* Image container */
+.book-card__image-container {
+  position: relative;
+  width: 100%;
+  padding-top: 130%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5ede4, #ece3d8);
+}
+
+.book-card__image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Default (no rotation needed) */
+.book-card__image--rot0 {
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* 90deg rotation: scale up so rotated image fills the container */
+.book-card__image--rot90 {
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* 180deg rotation */
+.book-card__image--rot180 {
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(-180deg);
+}
+
+/* 270deg rotation */
+.book-card__image--rot270 {
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%) rotate(-270deg);
+}
+
+.book-card:hover .book-card__image {
+  filter: brightness(1.03);
+}
+
+/* Category badge */
+.book-card__category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, rgba(44, 24, 16, 0.85), rgba(26, 26, 46, 0.85));
+  backdrop-filter: blur(8px);
+  color: #D4A574;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+
+/* Content */
+.book-card__content {
+  padding: 1.1rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.4rem;
+}
+
+.book-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2C1810;
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-card__author {
+  font-size: 0.8rem;
+  color: #8B7355;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-card__editorial {
+  font-size: 0.72rem;
+  color: #A89478;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(212, 165, 116, 0.15);
+}
+
+.book-card__price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #C4953A;
+  letter-spacing: -0.02em;
+}
+
+/* Stock indicator */
+.book-card__stock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.book-card__stock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.book-card__stock--high .book-card__stock-dot {
+  background: #4CAF50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.4);
+}
+
+.book-card__stock--high {
+  color: #4CAF50;
+}
+
+.book-card__stock--medium .book-card__stock-dot {
+  background: #FFA726;
+  box-shadow: 0 0 6px rgba(255, 167, 38, 0.4);
+}
+
+.book-card__stock--medium {
+  color: #FFA726;
+}
+
+.book-card__stock--low .book-card__stock-dot {
+  background: #EF5350;
+  box-shadow: 0 0 6px rgba(239, 83, 80, 0.4);
+}
+
+.book-card__stock--low {
+  color: #EF5350;
+}
+
+/* Modal Overlay */
+.book-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Content */
+.book-modal {
+  background: #FFF8F0;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.book-modal__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #2C1810;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 2;
+}
+
+.book-modal__close:hover {
+  transform: scale(1.1);
+  color: #EF5350;
+}
+
+.book-modal__header {
+  background: #2C1810;
+  color: #FFF8F0;
+  padding: 1.5rem 2rem;
+  border-radius: 16px 16px 0 0;
+}
+
+.book-modal__title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #D4A574;
+}
+
+.book-modal__subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-modal__body {
+  padding: 2rem;
+  color: #2C1810;
+  flex: 1;
+}
+
+.book-modal__info {
+  background: rgba(212, 165, 116, 0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-left: 4px solid #C4953A;
+}
+
+.book-modal__info strong {
+  color: #8B7355;
+}
+
+.book-modal__index {
+  margin-top: 1rem;
+}
+
+.book-modal__index-note {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.book-modal__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-modal__list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+  font-size: 0.95rem;
+}
+
+.book-modal__list li:last-child {
+  border-bottom: none;
+}
+
+.book-modal__list li strong {
+  color: #8B7355;
+  margin-right: 5px;
+}
+
+.book-modal__footer {
+  padding: 1rem 2rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.book-modal__btn-close {
+  padding: 0.6rem 1.5rem;
+  background: #2C1810;
+  color: #D4A574;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.book-modal__btn-close:hover {
+  background: #4a2f23;
+  transform: translateY(-2px);
+}
+
+/* Action Buttons */
+.book-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  width: 100%;
+}
+
+.book-card__action-btn {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.book-card__btn-index {
+  background: transparent;
+  color: #2C1810;
+  border: 1px solid rgba(44, 24, 16, 0.2);
+}
+
+.book-card__btn-index:hover {
+  background: #2C1810;
+  color: #D4A574;
+  border-color: #2C1810;
+}
+
+.book-card__btn-whatsapp {
+  background: #25D366;
+  color: white;
+  border: 1px solid #25D366;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.book-card__btn-whatsapp::before {
+  content: '💬';
+}
+
+.book-card__btn-whatsapp:hover {
+  background: #128C7E;
+  border-color: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+
+/* Overlay on Image */
+.book-card__image-container {
+  cursor: pointer;
+}
+
+.book-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44, 24, 16, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.book-card__image-container:hover .book-card__overlay {
+  opacity: 1;
+}
+
+.book-card__overlay-text {
+  background: #FFF8F0;
+  color: #2C1810;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.book-card__image-container:hover .book-card__overlay-text {
+  transform: translateY(0);
+}
