@@ -10,7 +10,7 @@ export function BooksProvider({ children }) {
   const [metadata, setMetadata] = useState({ autores: [], editoriales: [], areas: [] });
 
   const fetchBooks = () => {
-    fetch('http://localhost:4000/api/inventario/books')
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/inventario/books')
       .then(res => res.json())
       .then(data => {
         const mappedBooks = data.map(dbBook => ({
@@ -30,7 +30,7 @@ export function BooksProvider({ children }) {
   };
 
   const fetchOrders = () => {
-    fetch('http://localhost:4000/api/ventas/orders')
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/ventas/orders')
       .then(res => res.json())
       .then(data => {
         const mappedOrders = data.map(dbOrder => ({
@@ -58,21 +58,21 @@ export function BooksProvider({ children }) {
   };
 
   const fetchMetadata = () => {
-    fetch('http://localhost:4000/api/inventario/metadata')
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/inventario/metadata')
       .then(res => res.json())
       .then(data => setMetadata(data))
       .catch(err => console.error("Error metadata:", err));
   };
 
   const fetchCRM = () => {
-    fetch('http://localhost:4000/api/ventas/clients')
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/ventas/clients')
       .then(res => res.json())
       .then(data => setClients(data))
       .catch(err => console.error("Error CRM:", err));
   };
 
   const fetchKardex = () => {
-    fetch('http://localhost:4000/api/inventario/logs')
+    fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/inventario/logs')
       .then(res => res.json())
       .then(data => setInventoryLogs(data))
       .catch(err => console.error("Error Kardex:", err));
@@ -99,7 +99,7 @@ export function BooksProvider({ children }) {
     const autorId = metadata.autores.find(a => a.nombres === book.autor)?.id || 1;
 
     try {
-      const res = await fetch('http://localhost:4000/api/inventario/books', {
+      const res = await fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/inventario/books', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -123,7 +123,7 @@ export function BooksProvider({ children }) {
 
   const updateBook = async (id, updates) => {
     try {
-      const res = await fetch(`http://localhost:4000/api/inventario/books/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/inventario/books/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -142,7 +142,7 @@ export function BooksProvider({ children }) {
 
   const deleteBook = async (id) => {
     try {
-      const res = await fetch(`http://localhost:4000/api/inventario/books/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/inventario/books/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) fetchBooks();
@@ -161,7 +161,7 @@ export function BooksProvider({ children }) {
 
     if (amountToAdd > 0) {
       try {
-        await fetch(`http://localhost:4000/api/inventario/books/${id}/stock`, {
+        await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/inventario/books/${id}/stock`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ cantidadAgregar: amountToAdd })
@@ -174,7 +174,7 @@ export function BooksProvider({ children }) {
       }
     } else if (amountToAdd < 0) {
       try {
-        await fetch(`http://localhost:4000/api/inventario/books/${id}`, {
+        await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/inventario/books/${id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ stock: newStock })
@@ -224,7 +224,7 @@ export function BooksProvider({ children }) {
 
   const addOrder = async (orderData) => {
     try {
-      const res = await fetch('http://localhost:4000/api/ventas/orders', {
+      const res = await fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/ventas/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -253,7 +253,7 @@ export function BooksProvider({ children }) {
   const updateOrderStatus = async (orderId, newStatus) => {
     if (newStatus === 'Completado') {
       try {
-        const res = await fetch(`http://localhost:4000/api/ventas/orders/${orderId}/deliver`, {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api/ventas/orders/${orderId}/deliver`, {
           method: 'PUT'
         });
         if (res.ok) {
@@ -273,7 +273,7 @@ export function BooksProvider({ children }) {
 
   const addAbastecimiento = async (data) => {
     try {
-      const res = await fetch('http://localhost:4000/api/inventario/abastecimiento', {
+      const res = await fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/inventario/abastecimiento', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

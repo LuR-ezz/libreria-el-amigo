@@ -3,16 +3,17 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Dueno {
   id              Int              @id @default(autoincrement())
-  dni             String           @unique
-  nombres         String           
-  apellidos       String           
-  telefono        String?          
+  dni             String           @unique @db.VarChar(8)
+  nombres         String           @db.VarChar(100)
+  apellidos       String           @db.VarChar(100)
+  telefono        String?          @db.VarChar(20)
   passwordHash    String           @map("password_hash")
   Abastecimientos Abastecimiento[]
 
@@ -21,10 +22,10 @@ model Dueno {
 
 model Cliente {
   id        Int      @id @default(autoincrement())
-  dni       String   @unique
-  nombres   String   
-  apellidos String   
-  telefono  String?  
+  dni       String   @unique @db.VarChar(8)
+  nombres   String   @db.VarChar(100)
+  apellidos String   @db.VarChar(100)
+  telefono  String?  @db.VarChar(20)
   Pedidos   Pedido[]
 
   @@map("clientes")
@@ -32,10 +33,10 @@ model Cliente {
 
 model Proveedor {
   id              Int              @id @default(autoincrement())
-  ruc             String           @unique
-  razonSocial     String           @map("razon_social")
-  direccion       String?          
-  telefono        String?          
+  ruc             String           @unique @db.VarChar(11)
+  razonSocial     String           @map("razon_social") @db.VarChar(150)
+  direccion       String?          @db.VarChar(200)
+  telefono        String?          @db.VarChar(20)
   Abastecimientos Abastecimiento[]
 
   @@map("proveedores")
@@ -43,8 +44,8 @@ model Proveedor {
 
 model Seccion {
   id          Int     @id @default(autoincrement())
-  nombre      String  @unique
-  descripcion String?
+  nombre      String  @unique @db.VarChar(100)
+  descripcion String? @db.Text
   Areas       Area[]
 
   @@map("secciones")
@@ -52,8 +53,8 @@ model Seccion {
 
 model Area {
   id          Int     @id @default(autoincrement())
-  nombre      String  @unique
-  descripcion String?
+  nombre      String  @unique @db.VarChar(100)
+  descripcion String? @db.Text
   seccionId   Int     @map("seccion_id")
   Seccion     Seccion @relation(fields: [seccionId], references: [id])
   Libros      Libro[]
@@ -63,8 +64,8 @@ model Area {
 
 model Editorial {
   id        Int     @id @default(autoincrement())
-  nombre    String  @unique
-  direccion String?
+  nombre    String  @unique @db.VarChar(100)
+  direccion String? @db.VarChar(200)
   Libros    Libro[]
 
   @@map("editoriales")
@@ -72,8 +73,8 @@ model Editorial {
 
 model Autor {
   id        Int          @id @default(autoincrement())
-  nombres   String       
-  apellidos String       
+  nombres   String       @db.VarChar(100)
+  apellidos String       @db.VarChar(100)
   Libros    LibroAutor[]
 
   @@map("autores")
@@ -81,14 +82,14 @@ model Autor {
 
 model Libro {
   id                    Int                     @id @default(autoincrement())
-  titulo                String                  
-  descripcion           String?                 
-  edicion               String?                 
+  titulo                String                  @db.VarChar(200)
+  descripcion           String?                 @db.Text
+  edicion               String?                 @db.VarChar(50)
   anio                  Int?
-  isbn                  String?                 @unique
-  precio                Float                 
+  isbn                  String?                 @unique @db.VarChar(20)
+  precio                Decimal                 @db.Decimal(10, 2)
   stock                 Int                     @default(0)
-  imagen                String?                 
+  imagen                String?                 @db.VarChar(255)
   areaId                Int                     @map("area_id")
   editorialId           Int                     @map("editorial_id")
   Area                  Area                    @relation(fields: [areaId], references: [id])
@@ -113,7 +114,7 @@ model LibroAutor {
 model Pedido {
   id             Int             @id @default(autoincrement())
   fecha          DateTime        @default(now())
-  estado         String          @default("Pendiente")
+  estado         String          @default("Pendiente") @db.VarChar(20)
   clienteId      Int             @map("cliente_id")
   Cliente        Cliente         @relation(fields: [clienteId], references: [id])
   DetallesPedido DetallePedido[]
@@ -125,8 +126,8 @@ model DetallePedido {
   pedidoId       Int     @map("pedido_id")
   libroId        Int     @map("libro_id")
   cantidad       Int
-  precioUnitario Float   @map("precio_unitario")
-  subtotal       Float   
+  precioUnitario Decimal @map("precio_unitario") @db.Decimal(10, 2)
+  subtotal       Decimal @db.Decimal(10, 2)
   Pedido         Pedido  @relation(fields: [pedidoId], references: [id])
   Libro          Libro   @relation(fields: [libroId], references: [id])
 

@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
       // Por simplicidad en la UI antigua, el usuario ingresa 'admin' pero en backend usamos DNI
       const dni = usuario === 'admin' ? '12345678' : usuario;
       
-      const response = await fetch('http://localhost:4000/api/auth/login', {
+      const response = await fetch((import.meta.env.VITE_API_URL || "http://localhost:4000") + '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dni, password })
